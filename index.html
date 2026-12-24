@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#00384a">
+<title>Viola Portfolio Perks</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=ebc4d8c2">
+</head>
+<body>
+<a class="skip" href="#results">Skip to perks</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="https://www.viola-group.com/" aria-label="Viola Group website"><img src="assets/viola-dark.png" width="134" height="35" alt="Viola"></a>
+    <button class="btn" type="button" data-request>Request a new perk</button>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="lines" aria-hidden="true" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMid slice">
+    <g fill="none" stroke="#fff" stroke-opacity=".16"><path d="M760-20 960 320M1220-20 1020 320M640 320 730 167M1090-20 990 150M880-20 1080 320"/></g>
+    <path d="M900-20h67l122 207-34 57z" fill="#a797b8" fill-opacity=".55"/><path d="M1211-20h-67L1055 131v113z" fill="#a797b8" fill-opacity=".28"/>
+  </svg>
+  <div class="wrap">
+    <h1>Portfolio Perks</h1>
+    <p>Credits, discounts and startup programs for Viola portfolio companies.</p>
+  </div>
+</section>
+
+<section class="wrap login" id="login">
+  <form id="loginForm" novalidate>
+    <h2>Sign in</h2>
+    <p>Enter your details to see the perks.</p>
+    <label>Full name<input id="loginName" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="loginMsg"></label>
+    <label>Work email<input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@company.com" aria-describedby="loginMsg"></label>
+    <p class="msg" id="loginMsg" role="alert"></p>
+    <button class="btn" type="submit" id="loginBtn">Continue</button>
+    <noscript><p>This page needs JavaScript to sign you in.</p></noscript>
+  </form>
+</section>
+
+<div class="wrap layout">
+  <aside class="filters" id="filters" aria-label="Filter perks">
+    <div class="filters-head"><h2>Filters</h2><button type="button" class="icon-btn" id="closeFilters" aria-label="Close filters"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <details open><summary>Categories</summary><div class="opts" id="fCategory"></div></details>
+    <details open><summary>How to get it</summary><div class="opts" id="fAccess"></div></details>
+    <details id="partnerBox" open><summary>Partners</summary><div class="opts scroll" id="fPartner"></div></details>
+    <div class="filters-foot"><button type="button" class="btn" id="applyFilters">Show perks</button></div>
+  </aside>
+
+  <main id="results" tabindex="-1">
+    <div class="tools">
+      <label class="search"><span class="vh">Search perks</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="q" type="search" placeholder="Search by partner, offer or category" autocomplete="off"></label>
+      <button type="button" class="btn ghost" id="openFilters" aria-controls="filters" aria-expanded="false">Filters<span id="filterCount"></span></button>
+      <label class="sort"><span>Sort</span>
+        <select id="sort"><option value="az">A to Z</option><option value="value">Highest value</option></select></label>
+    </div>
+    <div class="active" id="active"></div>
+    <section id="featured" aria-labelledby="hF"><h2 id="hF">Featured</h2><ul class="grid" id="gridF"></ul></section>
+    <section aria-labelledby="hA"><h2><span id="hA">All perks</span> <span class="count" id="count" role="status"></span></h2><ul class="grid" id="grid"></ul>
+      <div class="empty" id="empty" hidden><p>No perks match your search.</p><div><button type="button" class="btn ghost" id="clearEmpty">Clear search and filters</button> <button type="button" class="btn" data-request>Request this perk</button></div></div>
+      <button type="button" class="btn ghost more" id="more" hidden>Show more perks</button>
+    </section>
+    <section class="missing"><div><h2>Can’t find what you need?</h2><p>Tell us which tool your team wants and we’ll look into a perk for the portfolio.</p></div><button class="btn light" type="button" data-request>Request a new perk</button></section>
+    <noscript>This page needs JavaScript to show the perks.</noscript>
+  </main>
+</div>
+
+<footer><div class="wrap foot-in"><img src="assets/viola-white.png" width="115" height="30" alt="Viola"><p>Each provider sets its own terms and decides who qualifies. Offers can change, so check the details on the provider’s site before you apply.</p><button type="button" class="sign-out" id="signOut" hidden>Sign out</button></div></footer>
+
+<dialog id="perkDialog" aria-labelledby="dTitle"><div id="perkBody"></div></dialog>
+
+<dialog id="reqDialog" aria-labelledby="rTitle">
+  <form id="reqForm" novalidate>
+    <button type="button" class="icon-btn close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="rTitle">Request a new perk</h2>
+    <p id="rIntro"></p>
+    <div class="two">
+      <label>Your name<input name="name" autocomplete="name" maxlength="100"></label>
+      <label>Company<input name="company" autocomplete="organization" maxlength="100"></label>
+    </div>
+    <div class="two" id="newOnly">
+      <label>Tool or service<input name="tool" maxlength="120"></label>
+      <label>Website <em>optional</em><input name="site" inputmode="url" maxlength="200"></label>
+    </div>
+    <label id="reportOnly">What’s wrong?
+      <select name="problem">
+        <option value="">Choose a problem</option>
+        <option>The link doesn’t work</option>
+        <option>The offer has changed or expired</option>
+        <option>The code doesn’t work</option>
+        <option>We applied and were turned down</option>
+        <option>The details are wrong</option>
+        <option>Something else</option>
+      </select></label>
+    <label id="whyBox"><span id="rWhy">How would you use it?</span> <em>optional</em><textarea name="why" rows="3" maxlength="800"></textarea></label>
+    <p class="err" id="rErr" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Send</button></div>
+    <p class="hint" id="rHint" role="status"></p>
+  </form>
+</dialog>
+
+<script src="assets/config.js?v=9adb3418"></script>
+<script src="assets/perks.js?v=b7ab826c"></script>
+<script src="assets/login.js?v=2e3ae5c4" data-app="assets/app.js?v=3dd625ea"></script>
+</body>
+</html>
