@@ -200,3 +200,47 @@ dd{margin:0}
 .wrap.foot-in{padding-top:30px;padding-bottom:30px}
 .sign-out{margin-left:auto}
 @media(max-width:960px){.sign-out{margin-left:0}}
+/* login fills exactly one screen (min-height, so very large text can still scroll) */
+html.locked{scrollbar-gutter:auto}
+.locked footer{display:none}
+.locked body{display:grid;min-height:100vh;min-height:100dvh;grid-template:auto auto 1fr/100%}
+.locked .hero .wrap{padding-top:20px;padding-bottom:20px}
+.locked .hero h1{font-size:clamp(25px,7.4vw,40px)}
+.locked .hero p{margin-top:6px;font-size:15px}
+.locked .login{width:100%;align-items:flex-start;padding-top:16px;padding-bottom:16px}
+.locked .login form{padding:24px}
+.locked .login label{margin-top:16px}
+.locked .login label+label{margin-top:14px}
+@media(min-width:600px) and (orientation:landscape),(min-width:960px){
+.locked body{grid-template:auto 1fr/100%}
+.locked .hero,.locked .login{grid-area:2/1}
+.locked .hero{display:flex;align-items:center}
+.locked .hero .wrap{width:100%}
+.locked .hero h1,.locked .hero p{max-width:calc(100% - 370px)}
+.locked .hero h1{font-size:clamp(28px,4.6vw,56px)}
+.locked .login{position:relative;align-items:center;justify-content:flex-end}
+.locked .login form{max-width:340px}
+}
+@media(min-width:960px){
+.locked .hero p{margin-top:12px;font-size:18px}
+.locked .hero h1,.locked .hero p{max-width:calc(100% - 480px)}
+.locked .login form{max-width:420px;padding:32px}
+}
+@media(max-height:660px) and (max-width:959px),(max-height:540px){
+.locked .hero p,.locked .login h2+p{display:none}
+.locked .hero .wrap{padding-top:14px;padding-bottom:14px}
+.locked .login{padding-top:12px;padding-bottom:12px}
+.locked .login form{padding:18px 20px}
+.locked .login label,.locked .login label+label{margin-top:10px}
+.locked .login input{height:44px;margin-top:4px}
+.locked .login .btn{min-height:44px;margin-top:14px}
+}
+@media(max-height:440px){
+.locked .top-in{padding-top:6px;padding-bottom:6px;min-height:0;height:auto}
+.locked .login h2{font-size:18px}
+.locked .login form{padding:12px 16px}
+.locked .login label,.locked .login label+label{margin-top:6px}
+.locked .login input{height:40px;margin-top:2px}
+.locked .login .btn{min-height:40px;margin-top:10px}
+.locked .login .msg{margin-top:4px;font-size:13px;line-height:1.35}
+}
